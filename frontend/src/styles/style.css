@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --color-creamy: #F8F6F1;
+  --color-softcard: #FDFCF9;
+  --color-accent: #4A3AFF;
+  --color-accent-hover: #392BCC;
+  --color-border-light: #E7E4DC;
+}
+
+
+.chip {
+  @apply min-w-[10px] rounded-full border border-border-light bg-softcard px-1
+   py-1 text-xs text-slate-500;
+}
+
+.ageInput {
+  @apply w-12 bg-transparent outline-none text-xs;
+}
+
+.dateInput {
+  @apply bg-transparent outline-none text-xs;
+}

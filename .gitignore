@@ -1,0 +1,85 @@
+# Root-level Git Ignore for Backend + Frontend Projects
+
+##############################
+# Node & Vite Common Ignores
+##############################
+
+node_modules/
+dist/
+build/
+.cache/
+.vite/
+.temp/
+tmp/
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+##############################
+# Environment Files
+##############################
+
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+
+# Do NOT commit your MongoDB URI or API keys
+
+##############################
+# OS System Files
+##############################
+
+.DS_Store
+Thumbs.db
+
+##############################
+# Editor / IDE Files
+##############################
+
+.vscode/
+.idea/
+
+##############################
+# Backend Specific
+##############################
+
+backend/node_modules/
+backend/.env
+backend/dist/
+backend/logs/
+backend/*.log
+
+# Avoid committing CSV dataset into repo (important)
+backend/data/*.csv
+
+##############################
+# Frontend Specific
+##############################
+
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/.env.production
+frontend/*.log
+
+##############################
+# Build Artifacts
+##############################
+
+*.gz
+*.zip
+*.tar
+*.tgz
+
+##############################
+# Misc
+##############################
+
+*.swp
+*.swo
+*.tmp
