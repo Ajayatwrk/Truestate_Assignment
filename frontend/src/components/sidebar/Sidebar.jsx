@@ -11,7 +11,7 @@ export default function Sidebar() {
         </div>
         <div className="flex flex-col">
           <span className="text-sm font-semibold">Vault</span>
-          <span className="text-[11px] text-slate-500">Anurag Yadav</span>
+          <span className="text-[11px] text-slate-500">Ajay Kumar</span>
         </div>
       </div>
 
