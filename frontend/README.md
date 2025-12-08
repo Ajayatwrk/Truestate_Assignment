@@ -1,11 +1,14 @@
 Title
+
 Retail Sales Dashboard Frontend
 (React, Vite, Tailwind CSS)
 
 Overview
+
 This frontend application delivers a functional Retail Sales Dashboard based on the Figma design provided in the assignment. Users can interact with retail sales data using search, filtering, sorting, and pagination functionalities.
 
 The interface includes:
+
 Sidebar navigation
 Top search bar
 Filter row
@@ -13,13 +16,15 @@ Statistics summary cards
 Sales data table
 Pagination controls
 
-Requirements
+Requirements:
+
 Node.js (v18 or later)
 NPM (v8 or later)
 Modern browser (Chrome recommended)
 Backend server running locally or deployed
 
-Tech Stack
+Tech Stack:
+
 React.js (Vite)
 Tailwind CSS
 ShadCN components
@@ -126,3 +131,6 @@ Displays all required columns including transaction ID, customer details, produc
 
 Pagination
 Allows movement between pages while preserving filters and sorting states.
+
+Tags
+Allows Filtering through tags  like organic,portable,fashion,unisex,skincare,smart,etc...,
