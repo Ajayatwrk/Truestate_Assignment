@@ -1,21 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-creamy: #F8F6F1;
-  --color-softcard: #FDFCF9;
-  --color-accent: #4A3AFF;
-  --color-accent-hover: #392BCC;
-  --color-border-light: #E7E4DC;
+  --color-creamy: #f8f6f1;
+  --color-softcard: #fdfcf9;
+  --color-accent: #4a3aff;
+  --color-accent-hover: #392bcc;
+  --color-border-light: #e7e4dc;
 }
 
-
 .chip {
-  @apply min-w-[10px] rounded-full border border-border-light bg-softcard px-1
-   py-1 text-xs text-slate-500;
+  @apply min-w-[100px] rounded-full border border-border-light bg-softcard px-2 py-1 text-xs text-slate-600;
 }
 
 .ageInput {
-  @apply w-12 bg-transparent outline-none text-xs;
+  @apply bg-transparent outline-none text-xs;
 }
 
 .dateInput {

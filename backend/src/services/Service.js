@@ -16,45 +16,69 @@ function buildQuery(params) {
 
   const query = {};
 
+  // Text search on customerName / phoneNumber
   if (search) {
     const regex = new RegExp(search, "i");
-    query.$or = [
-      { customerName: regex },
-      { phoneNumber: regex },
-    ];
+    query.$or = [{ customerName: regex }, { phoneNumber: regex }];
   }
 
+  // Helper to safely split CSV -> array
+  const splitCsv = (value) =>
+    value
+      .split(",")
+      .map((v) => v.trim())
+      .filter(Boolean);
+
+  // Region: multi-select
   if (region) {
-    const regions = region.split(",").map((r) => r.trim());
-    query.customerRegion = { $in: regions };
+    const regions = splitCsv(region);
+    if (regions.length) {
+      query.customerRegion = { $in: regions };
+    }
   }
 
+  // Gender: multi-select
   if (gender) {
-    const genders = gender.split(",").map((g) => g.trim());
-    query.gender = { $in: genders };
+    const genders = splitCsv(gender);
+    if (genders.length) {
+      query.gender = { $in: genders };
+    }
   }
 
+  // Age range
   if (ageMin || ageMax) {
     query.age = {};
     if (ageMin) query.age.$gte = Number(ageMin);
     if (ageMax) query.age.$lte = Number(ageMax);
   }
 
+  // Product Category: multi-select
   if (category) {
-    const categories = category.split(",").map((c) => c.trim());
-    query.productCategory = { $in: categories };
+    const categories = splitCsv(category);
+    if (categories.length) {
+      query.productCategory = { $in: categories };
+    }
   }
 
+  // Tags: treat as contains any of the given tags (case-insensitive)
   if (tags) {
-    const tagList = tags.split(",").map((t) => t.trim());
-    query.tags = { $in: tagList.map((t) => new RegExp(t, "i")) };
+    const tagList = splitCsv(tags);
+    if (tagList.length) {
+      query.tags = {
+        $in: tagList.map((t) => new RegExp(t, "i")),
+      };
+    }
   }
 
+  // Payment method: multi-select
   if (payment) {
-    const methods = payment.split(",").map((m) => m.trim());
-    query.paymentMethod = { $in: methods };
+    const methods = splitCsv(payment);
+    if (methods.length) {
+      query.paymentMethod = { $in: methods };
+    }
   }
 
+  // Date range
   if (startDate || endDate) {
     query.date = {};
     if (startDate) query.date.$gte = new Date(startDate);

@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:4000/api/sales";
+const API_URL = "https://assignment-backend-n7x4.onrender.com/api/sales";
 
 export async function fetchSales(params = {}) {
   const searchParams = new URLSearchParams();
