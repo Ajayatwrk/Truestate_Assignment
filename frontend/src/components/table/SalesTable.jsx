@@ -18,7 +18,7 @@ export default function SalesTable({ items, loading }) {
             {items.map((row,i)=>(
               <tr key={i} className={i%2?"bg-creamy/40":"bg-white"}>
                 <td className="px-4 py-2">{row.transactionId||"—"}</td>
-                <td className="px-4 py-2">{row.date}</td>
+                <td className="px-4 py-2">{row.date ? new Date(row.date).toLocaleDateString("en-IN") : "—"}</td>
                 <td className="px-4 py-2">{row.customerId}</td>
                 <td className="px-4 py-2">{row.customerName}</td>
                 <td className="px-4 py-2">{row.phoneNumber}</td>
