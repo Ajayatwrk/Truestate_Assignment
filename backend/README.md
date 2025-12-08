@@ -42,15 +42,15 @@ backend/
 src/
 index.js
 routes/
-salesRoutes.js
+Routes.js
 controllers/
-salesController.js
+Controller.js
 services/
-salesService.js
+Service.js
 models/
 Sale.js
 utils/
-loadData.js
+loadData.js - //Use once for  uploading data into MongoDB
 data/
 retail_sales_dataset.csv
 .env

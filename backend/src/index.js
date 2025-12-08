@@ -3,7 +3,6 @@ const cors = require("cors");
 const mongoose = require("mongoose");
 const dotenv = require("dotenv");
 const salesRoutes = require("./routes/Routes");
-const { importSalesDataIfNeeded } = require("./utils/Loaddata");
 
 dotenv.config();
 
@@ -15,7 +14,7 @@ app.use(cors());
 app.use(express.json());
 
 app.get("/", (req, res) => {
-  res.send("TruEstate Retail Sales Backend (MongoDB) is running 🚀");
+  res.send("Server is running");
 });
 
 app.use("/api/sales", salesRoutes);
@@ -30,7 +29,6 @@ async function start() {
     await mongoose.connect(MONGODB_URI);
     console.log("MongoDB connected ");
 
-    await importSalesDataIfNeeded();
 
     app.listen(PORT, () => {
       console.log(`Server started on port ${PORT}`);
